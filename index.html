@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Travel Explorer</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="destinations">Destinations</a></li>
+                <li><a href="#" class="nav-link" data-page="bookings">My Bookings</a></li>
+                <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="main-content">
+        
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Discover Amazing Destinations</h1>
+                    <p>Explore the world's most beautiful places and create unforgettable memories</p>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search destinations...">
+                        <button id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="hero-background"></div>
+            </section>
+
+            <section class="featured-destinations">
+                <div class="container">
+                    <h2>Popular Destinations</h2>
+                    <div class="destinations-grid" id="featured-grid">
+                        <!-- Destinations will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3 id="destinations-count">0</h3>
+                            <p>Destinations</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <h3 id="bookings-count">0</h3>
+                            <p>Happy Travelers</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <h3>4.9</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Destinations Page -->
+        <div id="destinations" class="page">
+            <section class="page-header">
+                <div class="container">
+                    <h1>All Destinations</h1>
+                    <div class="filters">
+                        <select id="region-filter">
+                            <option value="">All Regions</option>
+                            <option value="Asia">Asia</option>
+                            <option value="Europe">Europe</option>
+                            <option value="Americas">Americas</option>
+                            <option value="Africa">Africa</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                        <select id="price-filter">
+                            <option value="">All Prices</option>
+                            <option value="budget">Budget ($0-500)</option>
+                            <option value="mid">Mid-range ($500-1500)</option>
+                            <option value="luxury">Luxury ($1500+)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="destinations-list">
+                <div class="container">
+                    <div class="destinations-grid" id="destinations-grid">
+                        <!-- All destinations will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookings" class="page">
+            <section class="page-header">
+                <div class="container">
+                    <h1>My Bookings</h1>
+                    <button id="add-booking-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Booking
+                    </button>
+                </div>
+            </section>
+
+            <section class="bookings-list">
+                <div class="container">
+                    <div id="bookings-container">
+                        <!-- Bookings will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <section class="page-header">
+                <div class="container">
+                    <h1>My Profile</h1>
+                </div>
+            </section>
+
+            <section class="profile-content">
+                <div class="container">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="user-name">Travel Enthusiast</h3>
+                            <p id="user-email">traveler@example.com</p>
+                        </div>
+                        <button id="edit-profile-btn" class="btn btn-secondary">Edit Profile</button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <h3 id="profile-bookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="profile-destinations">0</h3>
+                            <p>Destinations Visited</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="profile-reviews">0</h3>
+                            <p>Reviews Written</p>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="activity-list">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Destination</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="destination-select">Destination:</label>
+                    <select id="destination-select" required>
+                        <option value="">Select a destination</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="travel-date">Travel Date:</label>
+                    <input type="date" id="travel-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="travelers">Number of Travelers:</label>
+                    <input type="number" id="travelers" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Requests:</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
